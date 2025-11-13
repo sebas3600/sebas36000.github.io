@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRINDO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body { font-family: 'Roboto', sans-serif; }
+        /* Simplified animations + Why section */
+        .left-floating { position: fixed; bottom: 20px; left: 20px; display:flex; flex-direction:column; gap:10px; z-index:999; }
+        .left-btn { width:52px; height:52px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:20px; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,0.08); transition:transform .18s; background:#fff; color:#2D8A3E; border:2px solid rgba(45,138,62,0.12); }
+        .left-btn.primary { background:#2D8A3E; color:#fff; border:none; }
+        .simple-fade { animation: simpleFade .6s ease forwards; opacity:0; transform: translateY(12px); }
+        @keyframes simpleFade { to { opacity:1; transform: translateY(0); } }
+        .why-section { margin-top:24px; }
+        .why-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; max-width:980px; margin:0 auto; }
+        .why-card { background:#fff; border-radius:10px; padding:14px; display:flex; gap:10px; align-items:flex-start; box-shadow:0 8px 20px rgba(16,24,40,0.04); }
+        .why-icon { font-size:26px; color:#2D8A3E; min-width:36px; display:flex; align-items:center; justify-content:center; }
+        .why-card h4 { margin:0; font-weight:700; font-size:1rem; }
+        .why-card p { margin:0; color:#6b7280; font-size:0.93rem; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 relative">
+
+    <!-- Video de fondo con transparencia -->
+    <div class="absolute inset-0 z-0 pointer-events-none">
+        <video autoplay loop muted playsinline class="w-full h-full object-cover opacity-30">
+            <source src="https://videocdn.cdnpk.net/videos/ad3515a6-ac5c-438e-9440-132bacb4ab17/horizontal/previews/clear/small.mp4?token=exp=1758690602~hmac=9dd634401574b86dec7a5f437f8c34764d0b7c9d134a690964a0bb67875a82e5" type="video/mp4">
+            Tu navegador no soporta el video.
+        </video>
+        <div class="absolute inset-0 bg-gradient-to-b from-green-100 via-transparent to-white opacity-60"></div>
+    </div>
+
+    <!-- Elementos decorativos flotantes -->
+    <div class="fixed top-8 left-8 z-20 hidden md:block">
+        <i class="fa-solid fa-utensils text-green-500 text-5xl floating-icon"></i>
+    </div>
+    <div class="fixed bottom-8 right-8 z-20 hidden md:block">
+        <i class="fa-solid fa-star text-yellow-400 text-5xl floating-icon"></i>
+    </div>
+
+    <!-- Contenedor principal de la aplicación -->
+    <div class="relative z-10 max-w-6xl mx-auto p-4 sm:p-6 lg:p-8">
+
+        <!-- Navegación superior con logo y avatar -->
+        <header class="flex justify-between items-center py-4 md:py-6 border-b border-gray-100 bg-white/80 backdrop-blur rounded-xl shadow-md">
+            <div class="flex items-center gap-3">
+                <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" alt="Logo" class="w-10 h-10 rounded-full shadow-md border border-green-200">
+                <h1 class="text-2xl sm:text-3xl font-bold text-gray-900">BRINDO</h1>
+            </div>
+            <nav class="flex gap-2 md:gap-4 items-center">
+                <a href="#" onclick="renderHomePage()" class="text-sm font-medium text-gray-600 hover:text-green-700 transition-colors">Inicio</a>
+                <a href="#" onclick="renderChefList()" class="bg-green-600 text-white text-sm font-medium py-2 px-4 rounded-full hover:bg-green-700 transition-colors shadow flex items-center gap-2"><i class="fa-solid fa-hat-chef"></i> Ver Chefs</a>
+                <a href="#" onclick="renderContactPage()" class="text-sm font-medium text-gray-600 hover:text-blue-700 transition-colors flex items-center gap-2"><i class="fa-solid fa-envelope"></i> Contacto</a>
+                <a href="#" onclick="renderProjectPage()" class="text-sm font-medium text-gray-600 hover:text-yellow-600 transition-colors flex items-center gap-2"><i class="fa-solid fa-circle-info"></i> Proyecto</a>
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Usuario" class="w-8 h-8 rounded-full border border-gray-300 shadow-sm ml-2">
+            </nav>
+        </header>
+
+        <!-- Contenido principal dinámico con animación -->
+        <main id="app-content" class="mt-8 animate-fadeIn transition-all duration-700">
+            <!-- La página de inicio se cargará aquí inicialmente -->
+        </main>
+
+        <!-- Pie de página profesional -->
+        <footer class="mt-16 py-8 border-t border-gray-200 text-center text-gray-500 bg-white/70 rounded-xl shadow-sm">
+            <div class="flex flex-wrap justify-center gap-6 mb-4">
+                <a href="#" class="hover:text-green-600 transition"><i class="fa-brands fa-facebook text-xl"></i></a>
+                <a href="#" class="hover:text-blue-600 transition"><i class="fa-brands fa-twitter text-xl"></i></a>
+                <a href="#" class="hover:text-pink-500 transition"><i class="fa-brands fa-instagram text-xl"></i></a>
+                <a href="#" class="hover:text-red-600 transition"><i class="fa-brands fa-youtube text-xl"></i></a>
+            </div>
+            <div>
+                &copy; 2025 BRINDO. Todos los derechos reservados.
+            </div>
+        </footer>
+    </div>
+
+    <!-- Floating Buttons -->
+    <div class="left-floating" aria-hidden="false">
+        <div class="left-btn primary" id="left-contact-btn" title="Contactar" onclick="showMessage('Contacto rápido','Llama o escribe al: +57 310 000 0000')">📞</div>
+        <div class="left-btn secondary" id="left-fav-btn" title="Favoritos" onclick="toggleFavBadge()">★<span id="left-fav-badge" class="favorites-badge" style="top:-6px;right:-6px;"></span></div>
+    </div>
+    <div class="favorites-button" onclick="showMessage('Función de Favoritos', 'Esta característica está en desarrollo. Podrás guardar tus profesionales favoritos pronto.')"> ❤️ <span class="favorites-badge" id="favorites-count">0</span> </div>
+    <div class="chat-button" onclick="showMessage('Chat de Soporte', 'El chat con soporte 24/7 estará disponible al confirmar tu reserva. Por ahora, usa nuestros contactos.')"> 💬 </div>
+
+    <script>
+        // Página de inicio
+        function renderHomePage() {
+            const appContent = document.getElementById('app-content');
+            appContent.innerHTML = `
+                <section class="text-center py-12">
+                    <div class="flex justify-center mb-6 gap-4">
+                        <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" alt="Logo" class="w-16 h-16 rounded-full shadow-lg border border-green-200 img-anim hover-zoom">
+                        <span class="inline-block bg-green-100 text-green-700 px-4 py-2 rounded-full font-semibold shadow img-anim">¡Nuevo! Reserva tu chef por horas</span>
+                    </div>
+                    <h2 class="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-4 animate-fadeIn">Bienvenido a BRINDO</h2>
+                    <p class="text-lg sm:text-xl text-gray-700 mb-8 animate-fadeIn">Un proyecto para ayudar a chefs sin experiencia a trabajar por horas y conectar personas con servicios gastronómicos de calidad a bajo costo.</p>
+                    <div class="flex flex-wrap justify-center gap-6 mb-8">
+                        <img src="https://images.unsplash.com/photo-1519864600265-abb23847ef2c?auto=format&fit=crop&w=400&q=80" alt="Chef trabajando" class="rounded-xl shadow-lg w-40 h-32 object-cover img-anim hover-zoom">
+                        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=400&q=80" alt="Plato gourmet" class="rounded-xl shadow-lg w-40 h-32 object-cover img-anim hover-zoom">
+                        <img src="https://images.unsplash.com/photo-1464306076886-debede6bbf09?auto=format&fit=crop&w=400&q=80" alt="Evento gastronómico" class="rounded-xl shadow-lg w-40 h-32 object-cover img-anim hover-zoom">
+                    </div>
+                    <div class="flex flex-wrap justify-center gap-4 mb-8">
+                        <a href="#" onclick="renderChefList()" class="bg-green-600 text-white text-lg font-medium py-3 px-6 rounded-full hover:bg-green-700 transition transform hover-zoom shadow flex items-center gap-2 btn-anim"><i class="fa-solid fa-hat-chef"></i> Ver Chefs</a>
+                        <a href="#" onclick="renderContactPage()" class="bg-blue-600 text-white text-lg font-medium py-3 px-6 rounded-full hover:bg-blue-700 transition transform hover-zoom shadow flex items-center gap-2 btn-anim"><i class="fa-solid fa-envelope"></i> Contáctanos</a>
+                        <a href="#" onclick="renderProjectPage()" class="bg-yellow-500 text-white text-lg font-medium py-3 px-6 rounded-full hover:bg-yellow-600 transition transform hover-zoom shadow flex items-center gap-2 btn-anim"><i class="fa-solid fa-circle-info"></i> Conoce Nuestro Proyecto</a>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
+                        <div class="bg-white rounded-xl shadow-lg p-6 flex flex-col items-center hover:shadow-2xl transition card-anim hover-zoom">
+                            <i class="fa-solid fa-star text-yellow-400 text-3xl mb-2"></i>
+                            <h3 class="font-bold text-lg mb-2">Calidad Garantizada</h3>
+                            <p class="text-gray-600 text-sm">Sistema de calificaciones y reseñas verificadas para asegurar la mejor experiencia.</p>
+                        </div>
+                        <div class="bg-white rounded-xl shadow-lg p-6 flex flex-col items-center hover:shadow-2xl transition card-anim hover-zoom">
+                            <i class="fa-solid fa-clock text-green-500 text-3xl mb-2"></i>
+                            <h3 class="font-bold text-lg mb-2">Reserva Flexible</h3>
+                            <p class="text-gray-600 text-sm">Elige el chef y la duración que necesitas, ¡sin complicaciones!</p>
+                        </div>
+                        <div class="bg-white rounded-xl shadow-lg p-6 flex flex-col items-center hover:shadow-2xl transition card-anim hover-zoom">
+                            <i class="fa-solid fa-users text-blue-500 text-3xl mb-2"></i>
+                            <h3 class="font-bold text-lg mb-2">Para Todos</h3>
+                            <p class="text-gray-600 text-sm">Ideal para eventos, reuniones familiares o cenas privadas.</p>
+                        </div>
+                    </div>
+
+                    <!-- Compact "Por qué elegir Brindo" below features -->
+                    <div class="why-section simple-fade" aria-hidden="false">
+                        <h3 class="text-center text-xl font-bold mb-4">¿Por qué elegir Brindo?</h3>
+                        <div class="why-grid">
+                            <div class="why-card"><div class="why-icon">👨‍🍳</div><div><h4>Profesionales Certificados</h4><p>Chefs y bartenders certificados con experiencia en eventos.</p></div></div>
+                            <div class="why-card"><div class="why-icon">⭐</div><div><h4>Calidad Garantizada</h4><p>Reseñas y calificaciones verificadas.</p></div></div>
+                            <div class="why-card"><div class="why-icon">🕐</div><div><h4>Reserva por Horas</h4><p>Contrata desde 2 hasta 8 horas según tu necesidad.</p></div></div>
+                            <div class="why-card"><div class="why-icon">🍽️</div><div><h4>Menús Personalizados</h4><p>Menús a medida según preferencias y restricciones.</p></div></div>
+                            <div class="why-card"><div class="why-icon">💳</div><div><h4>Pago Seguro</h4><p>Opciones de pago seguras y comprobantes.</p></div></div>
+                            <div class="why-card"><div class="why-icon">📱</div><div><h4>Soporte 24/7</h4><p>Atención disponible para tu reserva y confirmaciones.</p></div></div>
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        // Página de chefs con tarjetas y animaciones
+        function renderChefList() {
+            const chefs = [
+                {
+                    nombre: "Chef Juan Pérez",
+                    especialidad: "Cocina mexicana y fusión",
+                    imagen: "https://images.unsplash.com/photo-1519864600265-abb23847ef2c?auto=format&fit=crop&w=400&q=80",
+                    reseñas: [
+                        {
+                            autor: "María López",
+                            texto: "¡Excelente experiencia! La comida fue deliciosa y el trato muy profesional.",
+                            estrellas: 5
+                        },
+                        {
+                            autor: "Carlos Ruiz",
+                            texto: "Muy buen servicio y presentación. Lo recomiendo para eventos familiares.",
+                            estrellas: 4
+                        },
+                        {
+                            autor: "Ana Torres",
+                            texto: "La comida estuvo bien, aunque esperaba un poco más de variedad.",
+                            estrellas: 3
+                        }
+                    ]
+                },
+                {
+                    nombre: "Chef Ana Gómez",
+                    especialidad: "Repostería y postres creativos",
+                    imagen: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=400&q=80",
+                    reseñas: [
+                        {
+                            autor: "Luis Martínez",
+                            texto: "Los postres fueron espectaculares, todos quedaron encantados.",
+                            estrellas: 5
+                        },
+                        {
+                            autor: "Sofía Ramírez",
+                            texto: "Muy creativa y amable, volvería a contratarla.",
+                            estrellas: 4
+                        },
+                        {
+                            autor: "Pedro Sánchez",
+                            texto: "Los postres estaban ricos, pero algunos eran muy dulces para mi gusto.",
+                            estrellas: 3
+                        }
+                    ]
+                },
+                {
+                    nombre: "Chef Luis Rodríguez",
+                    especialidad: "Parrillero y cocina al aire libre",
+                    imagen: "https://images.unsplash.com/photo-1464306076886-debede6bbf09?auto=format&fit=crop&w=400&q=80",
+                    reseñas: [
+                        {
+                            autor: "Gabriela Fernández",
+                            texto: "La carne estaba en su punto, todos disfrutamos mucho.",
+                            estrellas: 5
+                        },
+                        {
+                            autor: "Miguel Castro",
+                            texto: "Buen ambiente y excelente sazón.",
+                            estrellas: 4
+                        },
+                        {
+                            autor: "Laura Gómez",
+                            texto: "La comida fue aceptable, pero el servicio podría mejorar.",
+                            estrellas: 3
+                        }
+                    ]
+                }
+            ];
+
+            const appContent = document.getElementById('app-content');
+            appContent.innerHTML = `
+                <section class="py-12">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 text-center mb-8">Nuestros Chefs Estelares</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                        ${chefs.map((chef, idx) => `
+                        <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-2xl transition cursor-pointer group" onclick="renderChefProfile(${idx})">
+                            <img src="${chef.imagen}" alt="Chef" class="w-full h-48 object-cover group-hover:scale-105 transition">
+                            <div class="p-4">
+                                <h3 class="text-xl font-semibold text-gray-800 flex items-center gap-2"><i class="fa-solid fa-hat-chef text-green-500"></i> ${chef.nombre}</h3>
+                                <p class="text-gray-600 mb-2">${chef.especialidad}</p>
+                                <div>
+                                    ${renderStars(Math.round((chef.reseñas[0].estrellas + chef.reseñas[1].estrellas + chef.reseñas[2].estrellas)/3))}
+                                </div>
+                            </div>
+                        </div>
+                        `).join('')}
+                    </div>
+                    <div class="text-center mt-8">
+                        <a href="#" onclick="renderHomePage()" class="text-sm font-medium text-gray-600 hover:text-green-700">Volver al inicio</a>
+                    </div>
+                </section>
+            `;
+
+            window._chefs = chefs;
+        }
+
+        function renderStars(rating) {
+            let html = '';
+            for (let i = 1; i <= 5; i++) {
+                html += `<i class="fa-solid fa-star ${i <= rating ? 'text-yellow-400' : 'text-gray-300'}"></i>`;
+            }
+            return `<span class="text-lg">${html}</span>`;
+        }
+
+        function renderChefProfile(idx) {
+            const chef = window._chefs[idx];
+            // expose current chef for calculator
+            window.currentChef = chef;
+            const appContent = document.getElementById('app-content');
+            appContent.innerHTML = `
+                <section class="py-12 max-w-2xl mx-auto">
+                    <button onclick="renderChefList()" class="text-sm font-medium text-gray-600 hover:text-green-700 mb-6 flex items-center gap-2"><i class="fa-solid fa-arrow-left"></i> Volver a la lista de chefs</button>
+                    <div class="bg-white rounded-lg shadow-md p-6 flex flex-col items-center">
+                        <img src="${chef.imagen}" alt="${chef.nombre}" class="w-40 h-40 object-cover rounded-full mb-4 shadow border-4 border-green-100">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-2 flex items-center gap-2"><i class="fa-solid fa-hat-chef text-green-500"></i> ${chef.nombre}</h2>
+                        <p class="text-green-600 mb-4">${chef.especialidad}</p>
+                        <div class="mb-4">${renderStars(Math.round((chef.reseñas[0].estrellas + chef.reseñas[1].estrellas + chef.reseñas[2].estrellas)/3))}</div>
+                        <h3 class="text-xl font-semibold text-gray-800 mt-6 mb-4">Reseñas</h3>
+                        <div class="space-y-4 w-full">
+                            ${chef.reseñas.map(r => `
+                                <div class="bg-gray-50 rounded-lg p-4 shadow flex flex-col">
+                                    <div class="flex items-center mb-2">
+                                        <span class="font-semibold text-gray-700 mr-2"><i class="fa-solid fa-user"></i> ${r.autor}</span>
+                                        <span>
+                                            ${renderStars(r.estrellas)}
+                                        </span>
+                                    </div>
+                                    <p class="text-gray-600">${r.texto}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <!-- Booking Calculator -->
+                        <div class="w-full mt-8 max-w-md">
+                            <h3 class="text-lg font-bold mb-4">Calculadora de Reserva</h3>
+                            <div class="mb-3">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Fecha del evento</label>
+                                <input id="booking-date" type="date" class="w-full border border-gray-300 rounded-md p-2" />
+                            </div>
+                            <div class="mb-3">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Horas de servicio (<span id="hours-value">4</span> hrs)</label>
+                                <input id="booking-hours" type="range" min="2" max="8" step="0.5" value="2" class="w-full" />
+                                <div class="flex gap-2 mt-2">
+                                    <button type="button" class="quick-hour-btn" onclick="setQuickHours(this,2)">2h</button>
+                                    <button type="button" class="quick-hour-btn active" onclick="setQuickHours(this,4)">4h</button>
+                                    <button type="button" class="quick-hour-btn" onclick="setQuickHours(this,6)">6h</button>
+                                    <button type="button" class="quick-hour-btn" onclick="setQuickHours(this,8)">8h</button>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Invitados</label>
+                                <input id="booking-guests" type="number" min="1" value="10" class="w-full border border-gray-300 rounded-md p-2" />
+                            </div>
+
+                            <div class="mt-4 bg-green-50 p-4 rounded-md">
+                                <div class="flex justify-between mb-2"><span>Tarifa por hora</span><strong id="booking-base-price">${formatCurrencyCOP(40000)} / h</strong></div>
+                                <div class="flex justify-between mb-2"><span>Horas adicionales</span><strong id="booking-extra-price">${formatCurrencyCOP(0)}</strong></div>
+                                <div class="flex justify-between mb-2"><span>Recargo por invitados</span><strong id="booking-guest-price">${formatCurrencyCOP(0)}</strong></div>
+                                <div class="flex justify-between mb-2"><span>Comisión Brindo</span><strong id="booking-brindo-fee">${formatCurrencyCOP(0)}</strong></div>
+                                <hr class="my-2" />
+                                <div class="flex justify-between text-lg"><span>Total estimado</span><strong id="booking-total-price">${formatCurrencyCOP(80000)}</strong></div>
+                            </div>
+
+                            <div class="mt-4">
+                                <button id="booking-confirm-btn" class="mt-3 bg-green-600 text-white font-semibold py-2 px-6 rounded-full hover:bg-green-700 transition shadow w-full">Confirmar y Solicitar →</button>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+            `;
+
+            // initialize calculator values
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('booking-date').value = today;
+
+            // attach listeners
+            const guestsInput = document.getElementById('booking-guests');
+            const hoursInput = document.getElementById('booking-hours');
+            const confirmBtn = document.getElementById('booking-confirm-btn');
+            // unify listener registration and avoid duplicates
+            [hoursInput, guestsInput].forEach(el => {
+                el.removeEventListener && el.removeEventListener('input', updateBookingPrice);
+                el.addEventListener('input', updateBookingPrice);
+                el.addEventListener('change', updateBookingPrice);
+            });
+            confirmBtn.onclick = () => alert('Reserva simulada: ' + document.getElementById('booking-total-price').textContent);
+            // initial calc
+            updateBookingPrice();
+         }
+
+        // Página de contacto
+        function renderContactPage() {
+            const appContent = document.getElementById('app-content');
+            appContent.innerHTML = `
+                <section class="py-12 max-w-xl mx-auto">
+                    <h2 class="text-3xl font-bold text-gray-900 text-center mb-6">Contáctanos</h2>
+                    <form class="bg-white rounded-lg shadow-md p-6 space-y-4">
+                        <div>
+                            <label for="nombre" class="block text-gray-700 font-medium mb-1">Nombre</label>
+                            <input type="text" id="nombre" class="w-full border border-gray-300 rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-green-500" required>
+                        </div>
+                        <div>
+                            <label for="email" class="block text-gray-700 font-medium mb-1">Correo electrónico</label>
+                            <input type="email" id="email" class="w-full border border-gray-300 rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-green-500" required>
+                        </div>
+                        <div>
+                            <label for="mensaje" class="block text-gray-700 font-medium mb-1">Mensaje</label>
+                            <textarea id="mensaje" rows="4" class="w-full border border-gray-300 rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-green-500" required></textarea>
+                        </div>
+                        <button type="submit" onclick="event.preventDefault(); alert('¡Gracias por contactarnos! Te responderemos pronto.')" class="bg-green-600 text-white font-semibold py-2 px-6 rounded-full hover:bg-green-700 transition shadow flex items-center gap-2"><i class="fa-solid fa-paper-plane"></i> Enviar</button>
+                    </form>
+                    <div class="text-center mt-6">
+                        <a href="#" onclick="renderHomePage()" class="text-sm font-medium text-gray-600 hover:text-green-700">Volver al inicio</a>
+                    </div>
+                </section>
+            `;
+        }
+
+        // Página del proyecto
+        function renderProjectPage() {
+            const appContent = document.getElementById('app-content');
+            appContent.innerHTML = `
+                <section class="py-12 max-w-3xl mx-auto space-y-6">
+                    <h2 class="text-3xl font-bold text-gray-900 text-center mb-4">Conoce Nuestro Proyecto</h2>
+
+                    <div class="bg-white rounded-lg shadow-md p-6 text-gray-700 space-y-4">
+                        <p>Brindo es una plataforma que conecta personas con habilidades con quienes necesitan servicios por horas o por evento. Ayudamos a generar ingresos adicionales de forma formal, segura y flexible, con contratos claros y pagos protegidos.</p>
+
+                        <h3 class="text-xl font-semibold mt-4">Misión</h3>
+                        <p>Impulsar ingresos justos y oportunidades reales para más personas, formalizando el trabajo por horas con reglas claras y tecnología simple.</p>
+
+                        <h3 class="text-xl font-semibold mt-4">Visión</h3>
+                        <p>Ser la plataforma líder en Colombia y LATAM que profesionaliza el trabajo por demanda, elevando estándares de calidad, confianza e inclusión financiera.</p>
+
+                        <h3 class="text-xl font-semibold mt-4">Cómo funciona</h3>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li>Publica qué necesitas o qué sabes hacer.</li>
+                            <li>Cotiza por horas con precio claro según invitados y extras.</li>
+                            <li>Paga seguro (escrow). El dinero se libera al finalizar el servicio.</li>
+                            <li>Califica la experiencia y recibe soporte cuando lo necesites.</li>
+                        </ul>
+
+                        <h3 class="text-xl font-semibold mt-4">Precios simples</h3>
+                        <p class="font-medium">Tarifa base: <strong>$40.000 COP por hora</strong> (incluye hasta 10 invitados).</p>
+                        <p class="mt-2">Más invitados (por rangos):</p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li>11–25: +$10.000/h</li>
+                            <li>26–50: +$20.000/h</li>
+                            <li>51–100: +$35.000/h</li>
+                            <li>101+: cotización personalizada</li>
+                        </ul>
+                        <p class="mt-2">Mínimo de reserva: <strong>2 horas</strong>. La comisión de Brindo es de <strong>$5.000 por hora</strong> y ya está contemplada en el desglose.</p>
+
+                        <h3 class="text-xl font-semibold mt-4">Impacto social</h3>
+                        <p>Formalización sencilla para prestadores independientes (contratos, trazabilidad y guía de seguridad social). Inclusión: oportunidades para jóvenes, madres cabeza de hogar, adultos mayores y personas en reintegración laboral. Educación financiera básica y reconocimientos por buen cumplimiento.</p>
+
+                        <h3 class="text-xl font-semibold mt-4">Modelo de negocio</h3>
+                        <p>Comisión por hora en cada servicio. Planes premium opcionales para mayor visibilidad y herramientas pro. Alianzas con seguros y servicios complementarios.</p>
+
+                        <h3 class="text-xl font-semibold mt-4">Confianza y seguridad</h3>
+                        <p>Pagos protegidos hasta la confirmación de servicio. Verificación de identidad y perfiles con reseñas. Política de cancelación clara y soporte dedicado.</p>
+
+                        <h3 class="text-xl font-semibold mt-4">Nota legal</h3>
+                        <p>Brindo es un intermediario tecnológico. Los servicios son prestados por contratistas independientes, quienes administran su tiempo y métodos. Cada prestador es responsable de sus aportes a seguridad social y obligaciones tributarias. Este marco está en revisión legal especializada.</p>
+
+                        <div class="mt-4 text-center">
+                            <p class="text-sm text-gray-500">¿Listo para publicar o contratar? <a href="#" onclick="renderChefList()" class="text-green-600 font-medium">Ver chefs</a> · <a href="#" onclick="renderContactPage()" class="text-blue-600 font-medium">Contáctanos</a></p>
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        window.onload = function() {
+            renderHomePage();
+
+            // Make functions globally accessible for inline HTML calls
+            window.toggleMenu = toggleMenu;
+            window.scrollToBooking = scrollToBooking;
+            window.adjustTime = adjustTime;
+            window.updatePrice = updatePrice;
+            window.setQuickHours = setQuickHours;
+            window.nextStep = nextStep;
+            window.prevStep = prevStep;
+            window.openModalDetails = openModalDetails;
+            window.closeModal = closeModal;
+            window.toggleProfessionalSelection = toggleProfessionalSelection;
+            window.selectProfessionalFromModal = selectProfessionalFromModal;
+            window.showMessage = showMessage;
+            window.toggleFavBadge = toggleFavBadge;
+        };
+
+        /* Helper: format COP */
+        function formatCurrencyCOP(value) {
+            return new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(Math.round(value));
+        }
+
+        /* Booking calculation using your rules */
+        function updateBookingPrice() {
+            // constants
+            const TARIFA_POR_HORA = 40000; // COP/h
+            const BRINDO_FEE_PER_H = 5000; // COP/h
+            const MIN_HOURS = 2;
+            const MINIMUM_COST = 80000;
+
+            const hoursEl = document.getElementById('booking-hours');
+            const guestsEl = document.getElementById('booking-guests');
+            let hours = Number(hoursEl?.value) || MIN_HOURS;
+            if (hours < MIN_HOURS) hours = MIN_HOURS;
+            hoursEl.value = hours;
+            document.getElementById('hours-value').textContent = (hours % 1 === 0 ? hours : hours.toFixed(1));
+
+            const guests = Math.max(0, Number(guestsEl?.value) || 0);
+
+            // guest surcharge tiers per hour
+            let guestSurchargePerHour = 0;
+            if (guests <= 10) guestSurchargePerHour = 0;
+            else if (guests <= 25) guestSurchargePerHour = 10000;
+            else if (guests <= 50) guestSurchargePerHour = 20000;
+            else guestSurchargePerHour = 35000;
+
+            const base_total = TARIFA_POR_HORA * hours;
+            const guests_total = guestSurchargePerHour * hours;
+            const brindo_fee_total = BRINDO_FEE_PER_H * hours;
+            const total_customer = base_total + guests_total + brindo_fee_total;
+
+            // apply minimum
+            const final_total = Math.max(total_customer, MINIMUM_COST);
+
+            // extra hours cost (hours beyond 1) for display
+            const extraHours = Math.max(0, hours - 1);
+            const extra_hours_cost = extraHours * TARIFA_POR_HORA;
+
+            document.getElementById('booking-base-price').textContent = formatCurrencyCOP(TARIFA_POR_HORA) + ' / h';
+            document.getElementById('booking-extra-price').textContent = formatCurrencyCOP(extra_hours_cost);
+            document.getElementById('booking-guest-price').textContent = formatCurrencyCOP(guests_total);
+            document.getElementById('booking-brindo-fee').textContent = formatCurrencyCOP(brindo_fee_total);
+            document.getElementById('booking-total-price').textContent = formatCurrencyCOP(final_total);
+        }
+
+        function setQuickHours(button, hours) {
+            document.querySelectorAll('.quick-hour-btn').forEach(b => b.classList.remove('active'));
+            button.classList.add('active');
+            const hoursEl = document.getElementById('booking-hours');
+            if (hoursEl) {
+                hoursEl.value = hours;
+                updateBookingPrice();
+            }
+        }
+
+        function toggleFavBadge() {
+            const countEl = document.getElementById('favorites-count');
+            let count = Number(countEl.textContent) || 0;
+            count = count + 1;
+            countEl.textContent = count;
+            // simple visual feedback
+            const leftBadge = document.getElementById('left-fav-badge');
+            if (leftBadge) {
+                leftBadge.classList.add('visible');
+            }
+        }
+
+        function showMessage(title, text) {
+            alert(title + '\\n\\n' + text);
+        }
+    </script>
+
+</body>
+</html>
